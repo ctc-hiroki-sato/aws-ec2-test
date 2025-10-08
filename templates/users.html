@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{props.title}}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <aside class="sidebar">
+    <nav>
+        <a href="/">Home</a>
+        <a href="/">ユーザー一覧</a>
+        <a href="/services">サービス</a>
+        <a href="/contact">お問い合わせ</a>
+    </nav>
+</aside>
+
+            <main class="main-content">
+                <h1>{{props.msg}}</h1>
+
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>名前</th>
+                        <th>年齢</th>
+                        <th>性別</th>
+                    </tr>
+                    {% for user in users %}
+                    <tr>
+                        <td><a href="./users/{{user[0]}}/edit">{{user[0]}}</a></td>
+                        <td>{{user[1]}}</td>
+                        <td>{{user[2] if user[2] else '-'}}</td>
+                        <td>{{user[3] if user[3] else '-'}}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                <footer class="page-footer">
+                    <a href="/users/new">ユーザー追加</a>
+                    <a href="/users/update">ユーザー情報更新</a>
+                </footer>
+                <footer class="page-footer-home">
+                    <a href="/">Home</a>
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>

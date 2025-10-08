@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{props.title}}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="container">
+           <aside class="sidebar">
+    <nav>
+        <a href="/">Home</a>
+        <a href="/">ユーザー一覧</a>
+        <a href="/services">サービス</a>
+        <a href="/contact">お問い合わせ</a>
+    </nav>
+</aside>
+
+            <main class="main-content">
+                <h1>{{props.msg}}</h1>
+
+                <form method="POST" action="/users/{{user[0]}}/edit">
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <td>{{user[0]}}</td>
+                        </tr>
+                        <tr>
+                            <th>名前</th>
+                            <td>
+                                <input type="text" name="name" value="{{user[1]}}" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>年齢</th>
+                            <td>
+                                <input type="number" name="age" value="{{user[2] if user[2] else ''}}">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>性別</th>
+                            <td>
+                                <input type="text" name="gender" value="{{user[3] if user[3] else ''}}">
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="button-group">
+                        <button type="submit">更新</button>
+                    </div>
+                </form>
+                <form method="POST" action="/users/{{user[0]}}/delete" style="margin-top: 10px;">
+                    <button type="submit" class="delete" onclick="return confirm('{{user[1]}}を削除しますか？');">削除</button>
+                </form>
+
+                <footer class="page-footer">
+                    <a href="/users/new">ユーザー追加</a>
+                    <a href="/users/update">ユーザー情報更新</a>
+                </footer>
+                <footer class="page-footer-home">
+                    <a href="/">Home</a>
+                </footer>
+            </main>
+        </div>
+    </body>
+</html>

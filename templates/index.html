@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>{{props.title}}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <aside class="sidebar">
+    <nav>
+        <a href="/">Home</a>
+        <a href="/users">ユーザー一覧</a>
+        <a href="/users/new">ユーザー追加</a>
+        <a href="/services">サービス</a>
+        <a href="/contact">お問い合わせ</a>
+    </nav>
+</aside>
+
+            <main class="main-content">
+                <h1>{{props.msg}}</h1>
+
+                <div class="home-menu">
+                    <a href="/users" class="menu-card">
+                        <h2>ユーザー管理</h2>
+                        <p>ユーザーの一覧・追加・編集・削除</p>
+                    </a>
+                </div>
+            </main>
+        </div>
+    </body>
+</html>
